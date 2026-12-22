@@ -124,6 +124,13 @@ namespace KenestoNX
             Action("KNX_REMINDER", "My Check-Outs", delegate { Notifier.Post(delegate { Reminder.Show(true); }); });
             Action("KNX_STATUS", "Status", CmdStatus);
             Action("KNX_USER", "Kenesto User", CmdUser);
+            Action("KNX_BOM", "Bill of Materials", delegate { Bom.Run(_s); });
+            Action("KNX_TUBES", "Tube Cut List and Bends", delegate { Bom.RunTubes(_s); });
+            Action("KNX_TUBE_MAT", "Tube Materials", delegate { TubeMaterials.Run(_s, _ui); });
+            Action("KNX_LIB_ADD", "Add to Library", delegate { LibraryCommands.AddToLibrary(_s); });
+            Action("KNX_LIB_SHEETS", "Update Library Spreadsheets", delegate { LibraryCommands.UpdateSheets(_s); });
+            Action("KNX_LIB_SYNC", "Sync Library Attributes", delegate { LibraryCommands.SyncAttributes(_s); });
+            Action("KNX_SYSTEMS", "Vehicles and Systems", delegate { LibraryCommands.OpenSystems(); });
             Action("KNX_VERSIONS", "Versions", delegate { CmdDriveWindow("Versions"); });
             Action("KNX_HISTORY", "History", delegate { CmdDriveWindow("History"); });
             Action("KNX_EXPLORER", "Show in Explorer", CmdExplorer);
@@ -237,6 +244,7 @@ namespace KenestoNX
                 string path = part.FullPath;
                 RememberFileTime(path);
                 if (Drive.IsOnKenestoDrive(path)) lock (OpenKenestoParts) OpenKenestoParts.Add(path);
+                try { LibraryStore.DetectRootFrom(path); } catch { }
                 // Components loaded together with an assembly may not each get their own event.
                 foreach (BasePart p in _s.Parts)
                 {
@@ -538,6 +546,29 @@ namespace KenestoNX
             List<Target> targets = GetTargets(wholeAssembly, out scope);
             if (NavigatorNoSelection(scope, "Check Out")) return;
             RunCheckOut(targets);
+        }
+
+        /// Checks out without the report window; returns the report text. NX thread.
+        internal static string CheckOutQuiet(List<Target> targets)
+        {
+            string report = Notifier.Invoke(delegate { return DoCheckOut(targets, "Check Out"); });
+            RefreshWriteState(targets);
+            ReloadIfNewerOnDisk(targets, "Check Out");
+            return report;
+        }
+
+        internal static List<Target> Targets(string scopeTitle, out string scope)
+        {
+            List<Target> t = GetTargets(false, out scope);
+            if (NavigatorNoSelection(scope, scopeTitle)) return null;
+            return t;
+        }
+
+        internal static Target TargetFor(BasePart part)
+        {
+            Target t = new Target();
+            t.Path = part.FullPath; t.Name = part.Leaf; t.Part = part; t.Modified = part.IsModified;
+            return t;
         }
 
         internal static void RunCheckOut(List<Target> targets)

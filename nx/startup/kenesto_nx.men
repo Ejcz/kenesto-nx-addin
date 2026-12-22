@@ -118,6 +118,50 @@ MENU KNX_MAIN_MENU
 
   SEPARATOR
 
+  BUTTON KNX_BOM
+  LABEL Bill of Materials
+  MESSAGE Excel BOM of the displayed assembly: library parts (vendor, MPN, price, link), custom parts, tubing totals and structure.
+  BITMAP knx_bom
+  ACTIONS KNX_BOM
+
+  BUTTON KNX_TUBES
+  LABEL Tube Cut List and Bends
+  MESSAGE Excel cut list for every routed tube, with segments and the YBC bend report.
+  BITMAP knx_tubes
+  ACTIONS KNX_TUBES
+
+  BUTTON KNX_TUBE_MAT
+  LABEL Tube Materials
+  MESSAGE Set the default tube material per assembly (inherited by sub-assemblies) and override it for single tubes.
+  BITMAP knx_tube_mat
+  ACTIONS KNX_TUBE_MAT
+
+  BUTTON KNX_LIB_ADD
+  LABEL Add to Library
+  MESSAGE Fill in the fields, get the library name automatically, save the part into the library with attributes and a spreadsheet row.
+  BITMAP knx_lib_add
+  ACTIONS KNX_LIB_ADD
+
+  BUTTON KNX_LIB_SHEETS
+  LABEL Update Library Spreadsheets
+  MESSAGE Add spreadsheet rows for library files not listed yet, and report names that don't follow the rules.
+  BITMAP knx_lib_sheets
+  ACTIONS KNX_LIB_SHEETS
+
+  BUTTON KNX_LIB_SYNC
+  LABEL Sync Library Attributes
+  MESSAGE Copy the library spreadsheet values into the attributes of the loaded library parts.
+  BITMAP knx_lib_sync
+  ACTIONS KNX_LIB_SYNC
+
+  BUTTON KNX_SYSTEMS
+  LABEL Vehicles and Systems
+  MESSAGE Open the vehicles / systems / subsystems list used to check custom part names.
+  BITMAP knx_systems
+  ACTIONS KNX_SYSTEMS
+
+  SEPARATOR
+
   BUTTON KNX_USER
   LABEL Kenesto User
   MESSAGE Show or reset which Kenesto account the add-in treats as you (it follows Kenesto Drive, e.g. after Impersonate).

@@ -14,6 +14,29 @@ namespace KenestoNX
     {
         private static bool _showing;
 
+        /// Files in the library folders that could be checked out to you: the spreadsheets and the vehicles/systems
+        /// list always; every library part too when opened from the menu (that takes longer).
+        private static List<string> LibraryFiles(bool allParts)
+        {
+            List<string> l = new List<string>();
+            try
+            {
+                string sys = SystemsList.Path_;
+                if (sys.Length > 0 && File.Exists(sys) && Drive.IsOnKenestoDrive(sys)) l.Add(sys);
+                foreach (string root in LibraryStore.Roots())
+                {
+                    if (!Directory.Exists(root) || !Drive.IsOnKenestoDrive(root)) continue;
+                    foreach (string f in Directory.GetFiles(root, "*.*", SearchOption.AllDirectories))
+                    {
+                        string ext = Path.GetExtension(f).ToLowerInvariant();
+                        if (ext == ".xlsx" || ext == ".csv" || (allParts && ext == ".prt")) l.Add(f);
+                    }
+                }
+            }
+            catch (Exception ex) { Log.Error("My Check-Outs: listing library files", ex); }
+            return l;
+        }
+
         /// Lists parts still checked out to you. manual = opened from the menu (always shows a result).
         public static void Show(bool manual)
         {
@@ -25,6 +48,7 @@ namespace KenestoNX
             }
             List<string> paths = CheckoutLog.All();
             lock (AddIn.OpenKenestoParts) foreach (string p in AddIn.OpenKenestoParts) if (!paths.Contains(p)) paths.Add(p);
+            foreach (string p in LibraryFiles(manual)) if (!paths.Contains(p)) paths.Add(p);
             if (paths.Count == 0)
             {
                 if (manual) MessageBox.Show("Nothing is checked out to you through the add-in.", "Kenesto");
@@ -65,7 +89,7 @@ namespace KenestoNX
         }
     }
 
-    internal class ReminderForm : Form
+    internal class ReminderForm : ScaledForm
     {
         private readonly CheckedListBox _list;
         private readonly Label _info;

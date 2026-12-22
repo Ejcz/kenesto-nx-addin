@@ -25,7 +25,66 @@ namespace KenestoNX
         }
     }
 
-    internal class ProgressForm : Form
+
+    /// High-DPI: NX lets Windows draw text at the screen's real size but WinForms still lays out in 96-dpi pixels,
+    /// so labels and buttons get cut off. Measure how big the text really is and scale the layout by that much.
+    /// Base for the add-in's windows: scales the layout to the screen's text size when it's first shown.
+    internal class ScaledForm : Form
+    {
+        protected override void OnLoad(EventArgs e)
+        {
+            UiScale.Apply(this);
+            base.OnLoad(e);
+        }
+    }
+
+    internal static class UiScale
+    {
+        public static float Factor(Control c)
+        {
+            try
+            {
+                float expected = c.Font.GetHeight(96f);
+                float actual = TextRenderer.MeasureText("Mg", c.Font).Height;
+                float f = actual / expected;
+                return f < 1.1f ? 1f : Math.Min(f, 3f);
+            }
+            catch { return 1f; }
+        }
+
+        /// Call at the end of a form's constructor, after the controls are laid out at 96 dpi.
+        public static void Apply(Form form)
+        {
+            float f = Factor(form);
+            if (f == 1f) return;
+            form.Scale(new System.Drawing.SizeF(f, f));
+            ScaleGrids(form, f);
+            // keep it on screen and centred
+            Rectangle wa = Screen.FromControl(form).WorkingArea;
+            if (form.Width > wa.Width) form.Width = wa.Width;
+            if (form.Height > wa.Height) form.Height = wa.Height;
+            if (form.StartPosition == FormStartPosition.CenterScreen || form.StartPosition == FormStartPosition.CenterParent)
+                form.Location = new Point(wa.Left + (wa.Width - form.Width) / 2, wa.Top + (wa.Height - form.Height) / 2);
+        }
+
+        private static void ScaleGrids(Control parent, float f)
+        {
+            foreach (Control c in parent.Controls)
+            {
+                DataGridView g = c as DataGridView;
+                if (g != null)
+                {
+                    foreach (DataGridViewColumn col in g.Columns) col.Width = (int)(col.Width * f);
+                    g.RowTemplate.Height = (int)(g.RowTemplate.Height * f);
+                    foreach (DataGridViewRow row in g.Rows) row.Height = (int)(row.Height * f);
+                    g.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+                }
+                ScaleGrids(c, f);
+            }
+        }
+    }
+
+    internal class ProgressForm : ScaledForm
     {
         private readonly Label _label;
         private readonly ProgressBar _bar;
@@ -93,7 +152,7 @@ namespace KenestoNX
     }
 
     /// Non-blocking window listing the Kenesto status of parts, filled in one row at a time.
-    internal class StatusForm : Form
+    internal class StatusForm : ScaledForm
     {
         private readonly DataGridView _grid;
         private readonly Label _footer;
@@ -203,7 +262,7 @@ namespace KenestoNX
     }
 
     /// A pop-up warning with optional action buttons.
-    internal class WarningForm : Form
+    internal class WarningForm : ScaledForm
     {
         public WarningForm(string title, string message, List<KeyValuePair<string, Action>> actions)
         {

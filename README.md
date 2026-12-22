@@ -15,6 +15,15 @@ It works through **Kenesto Drive**, so no Kenesto API key is needed. The add-in 
 - **Newer-version alerts** while you work (can be turned off).
 - **Kenesto User**: the add-in follows whichever account Kenesto Drive is signed in as, including after Impersonate.
 
+### Library and BOM (version 1.5)
+
+- **Bill of Materials** to Excel: library parts with vendor, part number, alternate vendor, price and link; custom parts with a naming-convention check (`PART_NAME-SUBSYSTEM-SYSTEM-VEHICLE`); tubing totals by size and material; the assembly structure.
+- **Tube Cut List and Bends**: cut length, segments and a YBC bend table for every NX Routing tube, worked out from the tube centreline.
+- **Tube Materials** (an NX dialog): a default material per assembly, inherited by sub-assemblies, with a per-tube override.
+- **Add to Library** (an NX dialog): fill in material, type, ports and vendor, and the library file name is built for you (`MATERIAL_TYPE_PORT1_PORT2_VENDORPN.prt`). Saves the part into the library with attributes and asserted mass, and adds a spreadsheet row. Team-wide custom vendor, type and material codes.
+- **Library spreadsheets**: one Excel file per category (Fittings, Valves, Components, Screws, Stock, O-Rings); the spreadsheet is the master copy. **Update Library Spreadsheets** and **Sync Library Attributes** keep spreadsheets and parts in step.
+- **Vehicles and Systems**: the list custom part names are checked against.
+
 ## Requirements
 
 - Windows, Siemens NX 2306 (NX Open .NET, .NET Framework 4.x)

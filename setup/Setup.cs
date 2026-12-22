@@ -51,7 +51,7 @@ namespace KenestoNXSetup
     internal static class Installer
     {
         public const string AppName = "Kenesto add-in for NX";
-        public const string Version = "1.4.5";
+        public const string Version = "1.5.8";
         private const string EnvVar = "UGII_CUSTOM_DIRECTORY_FILE";
         private const string UninstallKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\KenestoNX";
 
@@ -355,7 +355,7 @@ namespace KenestoNXSetup
             title.Font = new Font("Segoe UI Semibold", 15f);
             title.SetBounds(18, 10, 590, 32);
             Label sub = new Label();
-            sub.Text = "Check in, check out and Kenesto status inside Siemens NX 2306, through Kenesto Drive";
+            sub.Text = "Check in/out, Kenesto status, BOM and library tools inside Siemens NX 2306, through Kenesto Drive";
             sub.ForeColor = Color.FromArgb(220, 235, 245);
             sub.SetBounds(20, 42, 590, 20);
             header.Controls.Add(title); header.Controls.Add(sub);
