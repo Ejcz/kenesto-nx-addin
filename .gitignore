@@ -1,0 +1,8 @@
+# build output
+bin/
+obj/
+*.dll
+*.exe
+*.pdb
+# NX Open reference assemblies are Siemens' - never commit them
+lib/

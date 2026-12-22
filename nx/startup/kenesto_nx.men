@@ -1,0 +1,139 @@
+!
+!  Kenesto add-in for NX - menu file
+!  Adds a "Kenesto" menu (Menu > Kenesto) and defines the buttons used by the
+!  Kenesto ribbon tab and the Assembly Navigator right-click menu.
+!  The ACTIONS names are handled by KenestoNX.dll in this folder.
+!
+VERSION 139
+
+EDIT UG_GATEWAY_MAIN_MENUBAR
+
+BEFORE UG_HELP
+
+  CASCADE_BUTTON KNX_MAIN_MENU
+  LABEL &Kenesto
+  MESSAGE Kenesto PDM commands (Kenesto Drive).
+
+END_OF_BEFORE
+
+MENU KNX_MAIN_MENU
+
+  BUTTON KNX_CHECK_OUT
+  LABEL Check Out
+  MESSAGE Check out the selected components, or the work part if nothing is selected.
+  BITMAP knx_check_out
+  ACTIONS KNX_CHECK_OUT
+
+  BUTTON KNX_CHECK_IN
+  LABEL Check In
+  MESSAGE Save and check in the selected components, or the work part.
+  BITMAP knx_check_in
+  ACTIONS KNX_CHECK_IN
+
+  BUTTON KNX_CHECK_IN_COMMENT
+  LABEL Check In With Comment
+  MESSAGE Save and check in, entering a comment in Kenesto's window.
+  BITMAP knx_check_in_comment
+  ACTIONS KNX_CHECK_IN_COMMENT
+
+  BUTTON KNX_UNDO_CHECK_OUT
+  LABEL Undo Check Out
+  MESSAGE Release the check-out without keeping your changes, and reload the latest version.
+  BITMAP knx_undo_check_out
+  ACTIONS KNX_UNDO_CHECK_OUT
+
+  SEPARATOR
+
+  BUTTON KNX_CHECK_OUT_ASSY
+  LABEL Check Out Assembly
+  MESSAGE Check out the displayed assembly and all its components.
+  BITMAP knx_check_out_assy
+  ACTIONS KNX_CHECK_OUT_ASSY
+
+  BUTTON KNX_CHECK_IN_ASSY
+  LABEL Check In Assembly
+  MESSAGE Save and check in the displayed assembly and all components checked out to you.
+  BITMAP knx_check_in_assy
+  ACTIONS KNX_CHECK_IN_ASSY
+
+  SEPARATOR
+
+  BUTTON KNX_REFRESH
+  LABEL Refresh to Latest
+  MESSAGE Get the latest version from Kenesto and reload the selected components, or the work part.
+  BITMAP knx_refresh
+  ACTIONS KNX_REFRESH
+
+  BUTTON KNX_REFRESH_ASSY
+  LABEL Refresh Assembly to Latest
+  MESSAGE Get the latest versions from Kenesto and reload every changed part of the displayed assembly.
+  BITMAP knx_refresh_assy
+  ACTIONS KNX_REFRESH_ASSY
+
+  BUTTON KNX_FORCE_REFRESH_ALL
+  LABEL Force Refresh All
+  MESSAGE Reload every open part from Kenesto Drive with its latest version, even if its file hasn't changed.
+  BITMAP knx_force_refresh_all
+  ACTIONS KNX_FORCE_REFRESH_ALL
+
+  SEPARATOR
+
+  BUTTON KNX_STATUS
+  LABEL Status
+  MESSAGE Show version and check-out status (selected components, or the whole displayed assembly).
+  BITMAP knx_status
+  ACTIONS KNX_STATUS
+
+  BUTTON KNX_VERSIONS
+  LABEL Versions
+  MESSAGE Open Kenesto Drive's Versions window for the selected component or work part.
+  BITMAP knx_versions
+  ACTIONS KNX_VERSIONS
+
+  BUTTON KNX_HISTORY
+  LABEL History
+  MESSAGE Open Kenesto Drive's History window for the selected component or work part.
+  BITMAP knx_history
+  ACTIONS KNX_HISTORY
+
+  BUTTON KNX_EXPLORER
+  LABEL Show in Explorer
+  MESSAGE Open the part's folder on Kenesto Drive with the file selected.
+  BITMAP knx_explorer
+  ACTIONS KNX_EXPLORER
+
+  SEPARATOR
+
+  BUTTON KNX_HEALTH
+  LABEL Health Check
+  MESSAGE Find parts, links and expressions used from outside Kenesto Drive (desktop/local copies) and replace them.
+  BITMAP knx_health
+  ACTIONS KNX_HEALTH
+
+  BUTTON KNX_REMINDER
+  LABEL My Check-Outs
+  MESSAGE List the parts still checked out to you, and check them in or undo the check-out.
+  BITMAP knx_reminder
+  ACTIONS KNX_REMINDER
+
+  SEPARATOR
+
+  BUTTON KNX_USER
+  LABEL Kenesto User
+  MESSAGE Show or reset which Kenesto account the add-in treats as you (it follows Kenesto Drive, e.g. after Impersonate).
+  BITMAP knx_user
+  ACTIONS KNX_USER
+
+  BUTTON KNX_SETTINGS
+  LABEL Settings
+  MESSAGE Open the add-in's settings file.
+  BITMAP knx_settings
+  ACTIONS KNX_SETTINGS
+
+  BUTTON KNX_LOG
+  LABEL Log
+  MESSAGE Open the add-in's log file.
+  BITMAP knx_log
+  ACTIONS KNX_LOG
+
+END_OF_MENU
