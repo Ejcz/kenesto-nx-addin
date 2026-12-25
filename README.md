@@ -31,7 +31,7 @@ It works through **Kenesto Drive**, so no Kenesto API key is needed. The add-in 
 
 ## Install
 
-Run `KenestoNX-Setup.exe` (from this repository's Releases, or build it yourself). No administrator rights are needed. It installs to `%LOCALAPPDATA%\Programs\KenestoNX`, registers the add-in in NX's `custom_dirs.dat`, and adds an entry to Windows › Apps for uninstalling. Restart NX afterwards. Settings and the log are under **Kenesto › Settings** and **Kenesto › Log**.
+Download the installer from [Releases](https://github.com/Ejcz/kenesto-nx-addin/releases/latest) (`KenestoNX-Setup-1.5.8.exe`, or 1.4.5 for the version without the library and BOM tools), or build it yourself. No administrator rights are needed. It installs to `%LOCALAPPDATA%\Programs\KenestoNX`, registers the add-in in NX's `custom_dirs.dat`, and adds an entry to Windows › Apps for uninstalling. Restart NX afterwards. Settings and the log are under **Kenesto › Settings** and **Kenesto › Log**.
 
 See [docs/team-guide.md](docs/team-guide.md) for how to use it.
 
@@ -66,7 +66,7 @@ Both produce `bin/KenestoNX.dll` and `bin/KenestoNX-Setup.exe`; the installer ca
 
 ## Versions
 
-- `main` holds the latest version. Each release is tagged (`v1.4.5`, `v1.5.8`, …).
+- `main` holds the latest version. Each release is tagged (`1.4.5`, `1.5.8`, …) and its installer is attached to the [release](https://github.com/Ejcz/kenesto-nx-addin/releases).
 - `release-1.4` is the version without the library and BOM tools.
 - 1.4 and 1.5 install to the same place, so the last installer run is the one NX loads.
 
